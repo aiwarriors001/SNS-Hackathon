@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Professional travel itinerary builder with drag-and-drop city reordering and advanced planning features">
+  <title>Itinerary Builder - Plan Your Perfect Trip</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="searchStyles.css">
+
+  <!-- Favicon -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗺️</text></svg>">
+</head>
+
+<body>
+
+  <!-- Save Indicator -->
+  <div id="save-indicator" class="save-indicator"></div>
+
+  <!-- Notification -->
+  <div id="notification" class="notification"></div>
+
+  <!-- Main App Container -->
+  <div class="app-container">
+
+    <!-- App Header -->
+    <header class="app-header">
+      <h1 class="app-title">🗺️ Itinerary Builder</h1>
+      <p class="app-subtitle">Plan your perfect multi-city adventure</p>
+    </header>
+
+    <!-- Trip Header Section -->
+    <section id="trip-header">
+      <!-- Rendered by JavaScript -->
+    </section>
+
+    <!-- Timeline Visualization -->
+    <section id="timeline-container">
+      <!-- Rendered by JavaScript -->
+    </section>
+
+    <!-- Cities Container -->
+    <section id="cities-container">
+      <!-- Rendered by JavaScript -->
+    </section>
+
+    <!-- App Footer -->
+    <footer class="app-footer"
+      style="text-align: center; padding: 2rem 0; color: var(--color-text-tertiary); font-size: 0.875rem;">
+      <p>
+        <strong>Keyboard Shortcuts:</strong>
+        Ctrl+Z (Undo) • Ctrl+Y (Redo) •
+        Space (Select City) • Arrow Keys (Reorder)
+      </p>
+      <p style="margin-top: 0.5rem;">
+        Built with ❤️ for travelers • Data saved locally in your browser
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- Modal -->
+  <div id="modal">
+    <div id="modal-content">
+      <!-- Modal content rendered by JavaScript -->
+    </div>
+  </div>
+
+  <!-- Scripts - Load in order -->
+  <script src="utils.js"></script>
+  <script src="validation.js"></script>
+  <script src="cityData.js"></script>
+  <script src="search.js"></script>
+  <script src="app.js"></script>
+  <script src="dragDrop.js"></script>
+  <script src="components.js"></script>
+  <script src="searchComponents.js"></script>
+
+  <!-- Initialize App -->
+  <script>
+    // App initialization happens in app.js
+    console.log('🗺️ Itinerary Builder loaded successfully!');
+
+    // Add some helpful console messages
+    console.log('%c Welcome to Itinerary Builder! ', 'background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: white; font-size: 16px; padding: 10px; border-radius: 5px;');
+    console.log('%c Features: ', 'font-weight: bold; font-size: 14px;');
+    console.log('✅ Drag & drop city reordering');
+    console.log('✅ Real-time validation');
+    console.log('✅ Autosave to localStorage');
+    console.log('✅ Undo/Redo (Ctrl+Z / Ctrl+Y)');
+    console.log('✅ Timeline visualization');
+    console.log('✅ Keyboard accessibility');
+
+    // Expose some helpful debug functions
+    window.debugItinerary = {
+      getState: () => AppState,
+      getTrip: () => getTrip(),
+      getCities: () => getCities(),
+      getActivities: () => AppState.activities,
+      clearAll: () => {
+        if (confirm('Clear all data? This cannot be undone.')) {
+          clearAllStorage();
+          location.reload();
+        }
+      },
+      exportData: () => {
+        const data = {
+          trip: getTrip(),
+          cities: getCities(),
+          activities: AppState.activities
+        };
+        console.log('Itinerary Data:', data);
+        return data;
+      }
+    };
+
+    console.log('%c Debug Tools: ', 'font-weight: bold; font-size: 14px; margin-top: 10px;');
+    console.log('Use window.debugItinerary to access debug functions:');
+    console.log('  - debugItinerary.getState()');
+    console.log('  - debugItinerary.exportData()');
+    console.log('  - debugItinerary.clearAll()');
+  </script>
+
+</body>
+
+</html>
